@@ -1,0 +1,8 @@
+Minimal software:
+=================
+pqiv > images & pdf (using libpoppler)
+yad --html > pdf & web
+ffplay from ffmpeg | mpv (both use libavcodec*) > videos & audios
+simple editor (mousepad | leafpad |..) with groff > texts view & create
+tui editor: fresh | edit > IDEM
+terminator (can split vert./horiz.) > command

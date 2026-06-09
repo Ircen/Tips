@@ -1,0 +1,22 @@
+Linux Redirection Basics
+
+In the Linux command line, two operators govern redirection: < for input and > for output.
+
+For instance, let’s consider the cat command. It reads input and prints it on the screen when Return is encountered:
+
+$ cat
+This line will be repeated
+This line will be repeated
+^C
+
+If we want to send input to a file, we can redirect the output:
+
+$ cat > output_file
+It will go to the file
+
+Now, let’s redirect output_file to the input of cat, which means cat should print it in the terminal:
+
+$ cat < output_file
+It will go to the file
+
+Thus, we populate a file through standard input and produce its contents via standard output

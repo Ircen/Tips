@@ -1,0 +1,24 @@
+TABLE
+=====
+To make a table beside text:
+- Insert a frame (from menu Object)
+- Insert a table inside the frame
+(This because a table is not considered as an object which could be anchored but as a part of the text, in contrary to a frame)
+
+Molecules
+=========
+nitalic{H_2 SO_4}
+
+nitalic{2 C_6 H_5 COOH + 15 O_2 = 14 CO_2 + 6 H_2 O}
+
+nitalic{2 KMnO_4 + 16 HCl = 2 KCl + 2 MnCl_2 + 8 H_2 O + 5 Cl_2}
+
+Isotopes
+========
+U lsub 92 lsup 238
+
+nitalic{{U lsup 238 lsub 92 + n} ~~toward~~ {U lsup 239 lsub 92 + %gamma} ~~binom{{size 6{{%beta}-{}}}} {toward} ~~ Np lsup 239 lsub 93 ~~binom{{size 6{{%beta}-{}}}}{toward}~~ Pu lsup 239 lsub 94}
+
+Ions
+====
+SO_4^{2-{}} or SO_4^{2"-"}

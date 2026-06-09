@@ -1,0 +1,17 @@
+**Groff syntax is as fellows:
+
+groff -[MACRO] [OPTIONS] -T[DEVICE/OUTPUT-FORMAT] [FILE-USED] [> OUTPUT-FILE.FORMAT]
+
+As an exemple, to make a pdf the format should be pdf (if not indicated, by default ps) and if it's in french the option to use Unicode -Kutf8 should be added (preconv).
+
+groff -ms -Kutf8 -Tpdf essai.ms > essai.pdf
+
+When the macro and device indicated, the file-format (ending) could be omited from the the files used and output.
+
+**Some text could be displayed by the command echo and piped directly to groff like:
+
+echo -e "SOME\nTEXT" | groff -ms > essai.pdf
+
+(Here the option -e is set to interpret the backslash - \n newline - while the double quotes is set to get the value of strings like $VAL)
+
+**To see how to add special characters, see man groff_char

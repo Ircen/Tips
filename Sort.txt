@@ -1,0 +1,14 @@
+sort -b ignore leading blanks (not always necessary)
+     -n sort numerically
+     -h sort human readable size
+     -r sort in reverse
+     -t $$$ use $$$ as separator between fields in a line (default is space)
+     -k $$$ use a special way of sorting $$$ which is in the form
+     F[.C][OPTS][,F[.C][OPTS]]	F is field number
+                                C is character position in the field
+                                OPTS is a way of sorting from bdfgiMhnRrV
+                                F.C is start position
+                                ,F.C is stop position
+        ex. to sort a list of elements in the form xxxx/yyyyy using the yyyyy part
+        sort -t '/' -k 2r
+

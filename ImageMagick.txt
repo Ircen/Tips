@@ -1,0 +1,8 @@
+WALLPAPER
+=========
+I can set my root window background with imagemagick thusly:
+
+display -size 1920x1080 -window root /path/to/image.jpg
+
+It exits with error code 1, but it does change the background. If I omit the size parameter, it exits with error code 1 and does not change the image.
+MORE: https://conditionallogic.blogspot.com/2009/11/set-wallpaper-using-imagemagicks.html

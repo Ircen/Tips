@@ -1,0 +1,6 @@
+Rename files
+
+for FILE in ./*; do mv "$FILE" "$(echo "$FILE" | sed 's/ (z[[:print:]]*)//')"; done
+
+  ./* is a LIST of files
+  ' (z[[:print:]]*)' is just a regex of what to replace

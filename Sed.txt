@@ -1,0 +1,21 @@
+REGEX in Sed
+  ( do not need \ to be interpreted
+  * means none or some of what is before
+  + means 1 or more of what is before
+    ex. [[:print:]]* means none of any printable character - equivalent 
+    to * in bash; while [[:print:]]+ means at least one printable 
+    character.
+  Types are:
+    print = any printable character inc. space
+    graph = any printable character exc. space
+    alnum = letter or digit
+    alpha = letter
+    upper = uppercase letter
+    lower = lowercase letter
+    digit = digit
+    xdigit = hexadecimal digit ( digit, a-f, A-F)
+    space = blank, newline, horizontal/vertical tab, return
+    blank = blank or tab
+    cntrl = control character
+    punct = not space nor alphanumeric
+    

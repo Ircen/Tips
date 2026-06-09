@@ -1,0 +1,49 @@
+pqiv
+ -c transparent background
+ -F fade transition
+ -t scale up
+ -i hide info
+ -n natural order (present dir first, name)
+ --browse
+ --max-depth=  (0 none, 1 actual,..)
+ --scale-mode-screen-fraction=0.95 (used with t, best for pdf)
+ -T title (choose from:
+    $BASEFILENAME e.g. 'image.png'
+    $FILENAME name with path e.g. '/home/user/image.png'
+    $WIDTH width of the current image in pixels
+    $HEIGHT height of the current image in pixels
+    $ZOOM
+    $IMAGE_NUMBER  The index of the current image
+    $IMAGE_COUNT   The total number of images
+    default is $FILENAME  ($WIDTHx$HEIGHT)  $ZOOM%  [$IMAGE_NUMBER/$IMAGE_COUNT]
+ --allow-empty-window
+ 
+ -l lazy load
+ -f fullscreen
+ -s slideshow
+ 
+**Bindings
+f fullscreen
+h/v flip horiz verti
+k/l rotate right left
+j dialog menu
+m montage
+s slideshow
++/- zoom
+ctrl-space/ctrl-backspace next/previous directory
+
+Read pdf with:
+  X11:
+pqiv -itn -T '$BASEFILENAME [$IMAGE_NUMBER/$IMAGE_COUNT]' --scale-mode-screen-fraction=0.9 %F
+  Wayland:
+pqiv -ctn --scale-mode-screen-fraction=0.9 %F
+
+Best for images:
+  X11:
+pqiv -itn -T '[$IMAGE_NUMBER/$IMAGE_COUNT] $BASEFILENAME $ZOOM%' --browse --max-depth=1 %F
+  Wayland:
+pqiv -ctn --browse --max-depth=1 %F
+
+**For the title simple quotes ' ' are used in the terminal while double quotes " " should be used in .desktop file
+**The title bar is only displayed in X11; in wayland, a box is displayed so the option -c should be added and option -i removed.
+ 

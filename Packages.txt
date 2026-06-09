@@ -1,0 +1,27 @@
+  COUNT INSTALLED PACKAGES:
+
+With apt
+========
+'apt list --installed' gives an installed package per line but the first line says 'listing...' so it shouldn't be counted
+apt list --installed | tail -n +2 | wc -l
+
+With dpkg
+=========
+'dpkg -l' gives all installed packages but preceded by comments in five lines which should be substracted
+dpkg -l | tail -n +6 | wc -l
+some try to do that by filtring with 'grep 'ii' but not all package-lines start with 'ii'; some starts with 'hi' or 'rc'.
+
+the packages which the line starts with 'rc' are not listed with 'apt' so the count may be different between the two methods. to find the same result we could use
+dpkg -l | tail -n +6 | grep -v 'rc ' | wc -l
+
+  INSTALL ONE PACKAGE
+
+With apt
+========
+sudo apt install --only-upgrade package_name
+
+With apt-get
+============
+sudo apt-get --only-upgrade install apache2
+
+In both cases, the option --only-upgrade avoids installing the package if not installed.

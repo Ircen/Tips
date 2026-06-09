@@ -1,0 +1,3 @@
+  SOUND IN VIRT-MANAGER
+If vnc-server is used sound doesn't work.
+Instead use spice-server but this server is not installed by default so install gir1.2-spiceclientgtk-3.0 then, if running, restart virt-manager and select spice-server.

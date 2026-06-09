@@ -1,0 +1,3 @@
+mpv --[really-]quiet --ytdl-format=bv[height=360]+wa URL
+  --really-quiet show nothing
+  --quiet no timer

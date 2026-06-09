@@ -1,0 +1,32 @@
+	TAGS
+	====
+ ls -Np | grep -v '/' | tr '.,()_[]' ' ' | tr ' ' \n | sort | uniq -ic | sort -bnr
+
+Usage: find tags for files
+
+ls -N  do not quote '' entry names
+   -p  append / to directories (used to demark directories names)
+   -R  (recursive) to list directories content
+grep -v '/'  exclude names with / i.e. directories (from last command)
+tr '.,()_[]' ' '  replace these signs with space
+   [:punct:] ' '  replace all punctuation with space
+   ' ' \n  replace space with new-line i.e. separate every word in a line
+sort  used here to group similar words for next command
+uniq -i  (ignore case) delete repeated words case-insensitively
+     -c  count line (here word) repetition
+sort -b ignore leading blanks (here due to uniq command)
+     -n sort numerically
+     -r sort in reverse
+     used here to sort tags by number
+
+	SORT LIBRARY BY SIZE
+	====================
+ ls -NpRsh | grep -v '/\|total\|:' | sort -hr | uniq > Sorted20Dec.txt 
+
+Usage: Sort all library books by size
+
+ls -s print size
+   -h human readable size (suffixes K, M, G)
+grep -v 'total' exclude directory size line !!MUST VERIFY NO FILE IS NAMED 'TOTAL'
+sort -h sort human readable size
+> append to a file

@@ -1,0 +1,28 @@
+  MULTIPLE PAGES IN ONE
+  =====================
+gs -sDEVICE=pdfwrite -o output_3x2_landscape.pdf -sNupControl=3x2 -sPAPERSIZE=a4 -dAutoRotatePages=/None -dFIXEDMEDIA -dFitPage -c "<</Orientation 3>> setpagedevice" -f input.pdf
+
+mine
+
+gs -sDEVICE=pdfwrite -o output_landscape.pdf -sNupControl=1x2 -dFitPage -c "<</Orientation 3>> setpagedevice" -f Input.pdf
+
+-dQUIET : no presentation in terminal at startup
+-dBATCH : quits at the end
+-dNOPAUSE : do not stop at each page
+-sDEVICE : device from available ones (see gs -h) ex. pdfwrite
+-dPDFSETTINGS : ex. /ebook (to reduce resolution)
+-dFirstPage
+-dLastPage
+-sOutoutFile : name for output file
+-f : input file (-f is optional) could be pdf or ps
+
+  OPTIMIZE PDF FILES
+  ==================
+mkdir OUT
+for FILE in ./*.pdf; do ghostscript -sDEVICE=pdfwrite -dNOPAUSE -dBATCH "-dPDFSETTINGS=/ebook" "-sOutputFile=OUT/$FILE" "$FILE"; done
+
+-dPDFSETTINGS : pdf resolution
+    ⦁ screen (screen-view-only quality, 72 dpi images)
+    ⦁ ebook (low quality, 150 dpi images)
+    ⦁ printer (high quality, 300 dpi images)
+    ⦁ prepress (high quality, color preserving, 300 dpi imgs)

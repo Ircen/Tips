@@ -1,0 +1,27 @@
+  INDIRECT EXPANSION
+  ==================
+In Bash, you can get the value of a variable that is named after another variable value by using indirect expansion. For example, if you have var1="value" and var2="var1", you can access the value of var1 by using 
+
+echo ${!var2}
+
+This will output value
+OR
+In older shells, including ksh88 and pdksh, your only recourse when you have a variable containing another variable name and want to use the value of this variable is eval. This solution works in any Bourne/POSIX shell.
+
+eval "value=\${$myvar}"
+echo "$value"
+
+The trick is to double-quote the string you feed to eval so that $myvar gets substituted with its value (let's say 6), and to backslash the outer dollar-sign, so that eval gets a string "$6"
+
+  IF Syntax
+  =========
+if [ $var != val ]; then command; else command; fi
+
+The spaces between brackets should be respected; and double brackets [[]]are prefered to simple brackets [] because give less errors
+
+  ONE-LINE FOR LOOP
+  =================
+for NAME in LIST; do command; done
+
+  No ; after do
+  In command NAME should be used as $NAME or "$NAME"

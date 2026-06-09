@@ -1,0 +1,2 @@
+**If bluetooth won't activate on Gnome, use this command twice (x2):
+systemctl restart bluetooth

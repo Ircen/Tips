@@ -1,0 +1,11 @@
+SET DEFAULT TERMINAL
+====================
+sudo update-alternatives --config x-terminal-emulator
+  a list of installed terminals appear; choose the right one then Enter
+OR
+gsettings set org.gnome.desktop.default-applications.terminal exec TERMINAL
+  (here one could use dconf to enter this setting)
+  
+TERMINATOR
+==========
+To configure the size, add 'size= HEIGHT, WIDTH' in section layouts-LAYOUT(default)-window0 of ~/.config/terminator/config. It is possible to specify different layouts with different sizes.

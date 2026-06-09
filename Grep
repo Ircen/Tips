@@ -1,0 +1,8 @@
+grep -cinrv -A NUM -B NUM 'TAG1\|TAG2\|TAG3' FILES
+	-c count only
+	-i ignore case
+	-n view line number in file
+	-r recursive i.e. search in files inside folders
+	-v inverse match i.e. view unmatched
+	-A NUM view NUM lines after match
+	-B NUM view NUM lines before match
